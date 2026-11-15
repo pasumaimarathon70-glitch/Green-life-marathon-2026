@@ -98,7 +98,7 @@
                 </div>
                 <div class="info-pill p-3 flex items-center justify-center space-x-2 text-red-600 font-bold">
                     <i class="fa-regular fa-clock text-xl"></i>
-                    <span>Reg Closes: 15 Nov 2026</span>
+                    <span>Reg Closes: 19 Nov 2026</span>
                 </div>
             </div>
 
@@ -378,7 +378,7 @@
             }
 
             const dob = new Date(dobInput);
-            const marathonDate = new Date('2026-11-15');
+            const marathonDate = new Date('2026-11-22');
             
             let age = marathonDate.getFullYear() - dob.getFullYear();
             const monthDiff = marathonDate.getMonth() - dob.getMonth();
@@ -388,19 +388,19 @@
 
             let options = [];
 
-            // Kids Logic (3 to 15)
+            // Kids Logic (3 to 14)
             if (age >= 3 && age < 8) {
                 options.push({ text: "Kids (3 to <8 yrs) - 1 KM - ₹400", fee: 400 });
             } else if (age >= 8 && age < 10) {
                 options.push({ text: "Kids (8 to <10 yrs) - 2 KM - ₹400", fee: 400 });
             } else if (age >= 10 && age < 12) {
                 options.push({ text: "Kids (10 to <12 yrs) - 3 KM - ₹400", fee: 400 });
-            } else if (age >= 12 && age < 15) {
-                options.push({ text: "Kids (12 to <15 yrs) - 4 KM - ₹400", fee: 400 });
+            } else if (age >= 12 && age < 14) {
+                options.push({ text: "Kids (12 to <14 yrs) - 4 KM - ₹400", fee: 400 });
             } 
             // Male Logic
             else if (gender === 'Male') {
-                if (age >= 15 && age < 45) {
+                if (age >= 14 && age < 45) {
                     options.push({ text: "Men 15+ - 8 KM - ₹450", fee: 450 });
                     options.push({ text: "Open Men - 16 KM - ₹500", fee: 500 });
                 } else if (age >= 45) {
@@ -413,7 +413,7 @@
                 if (age >= 40) {
                     // Women 40+ ONLY (Open Women hidden as requested)
                     options.push({ text: "Women 40+ - 8 KM - ₹500", fee: 500 });
-                } else if (age >= 15) {
+                } else if (age >= 14) {
                     options.push({ text: "Open Women - 8 KM - ₹500", fee: 500 });
                 }
             }
@@ -488,8 +488,8 @@
 
             const payload = {
                 fullName: document.getElementById('fullName').value,
-                gender: document.getElementById('gender').value,
                 dob: document.getElementById('dob').value,
+                gender: document.getElementById('gender').value,
                 category: document.getElementById('categorySelect').value,
                 tshirtSize: document.getElementById('tshirtSize').value,
                 address: document.getElementById('address').value,
