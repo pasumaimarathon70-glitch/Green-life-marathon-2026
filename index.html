@@ -322,7 +322,7 @@
     <script>
         // CONFIGURATIONS
         const RAZORPAY_KEY = "rzp_live_Tck0CfQHjRBsYh";
-        const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzw2eUjpZIxW4fGRuAU_IKU1L26UOBA77CiBoMVZsTIjpvSI24uscf2CENvCPXNYpqh/exec";
+        const APPS_SCRIPT_URL ="https://script.google.com/macros/s/AKfycby-uZ8WI9dWgM1Rh-OA3yKLcM__TFOzcisxUaZ5YXBpL2Kk38tUZ6vc-yNzKCwHg24cDQ/exec";
         const GOOGLE_MAP_URL = "https://maps.app.goo.gl/jP6GjWLTr2ku3t8f9?g_st=ac";
 
         // Navigation Functions
@@ -347,7 +347,7 @@
         }
 
         // Countdown Timer Logic
-        const eventDate = new Date('2026-11-05T23:59:59').getTime();
+        const eventDate = new Date('2026-12-08T23:59:59').getTime();
         setInterval(function() {
             const now = new Date().getTime();
             const distance = eventDate - now;
@@ -362,7 +362,7 @@
             document.getElementById('timer').innerText = `${days}d ${hours}h ${minutes}m ${seconds}s`;
         }, 1000);
 
-        // Age & Category Logic based on Event Date 15-Nov-2026
+        // Age & Category Logic based on Event Date 13-Dec-2026
         function calculateCategory() {
             const dobInput = document.getElementById('dob').value;
             const gender = document.getElementById('gender').value;
@@ -388,9 +388,9 @@
 
             let options = [];
 
-            // Kids Logic (3 to 14)
-            if (age >= 3 && age < 8) {
-                options.push({ text: "Kids (3 to <8 yrs) - 1 KM - ₹400", fee: 400 });
+            // Kids Logic (2 to 14)
+            if (age >= 2 && age < 8) {
+                options.push({ text: "Kids (2 to <8 yrs) - 1 KM - ₹400", fee: 400 });
             } else if (age >= 8 && age < 10) {
                 options.push({ text: "Kids (8 to <10 yrs) - 2 KM - ₹400", fee: 400 });
             } else if (age >= 10 && age < 12) {
@@ -482,40 +482,44 @@
 
         // Send Data to Google Apps Script
         function saveRegistrationData(paymentId) {
-            const submitBtn = document.getElementById('submitBtn');
-            submitBtn.innerText = "Saving Registration...";
-            submitBtn.disabled = true;
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.innerText = "Saving Registration...";
+    submitBtn.disabled = true;
 
-            const payload = {
-                fullName: document.getElementById('fullName').value,
-                dob: document.getElementById('dob').value,
-                gender: document.getElementById('gender').value,
-                category: document.getElementById('categorySelect').value,
-                tshirtSize: document.getElementById('tshirtSize').value,
-                address: document.getElementById('address').value,
-                phone: document.getElementById('phone').value,
-                whatsapp: document.getElementById('whatsapp').value,
-                email: document.getElementById('email').value,
-                paymentId: paymentId
-            };
+    const payload = {
+        fullName: document.getElementById('fullName').value,
+        dob: document.getElementById('dob').value,
+        gender: document.getElementById('gender').value,
+        category: document.getElementById('categorySelect').value,
+        tshirtSize: document.getElementById('tshirtSize').value,
+        address: document.getElementById('address').value,
+        phone: document.getElementById('phone').value,
+        whatsapp: document.getElementById('whatsapp').value,
+        email: document.getElementById('email').value,
+        paymentId: paymentId
+    };
 
-            fetch(APPS_SCRIPT_URL, {
-                method: "POST",
-                mode: "no-cors",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(payload)
-            }).then(() => {
-                alert("Registration Successful! Confirmation email with GLF Registration ID has been sent.");
-                closeRegisterModal();
-                document.getElementById('regForm').reset();
-                submitBtn.innerText = "PROCEED TO PAY";
-                submitBtn.disabled = false;
-            }).catch(err => {
-                alert("Error recording submission, but payment was successful. Please contact support with Payment ID: " + paymentId);
-                submitBtn.innerText = "PROCEED TO PAY";
-                submitBtn.disabled = false;
-            });
-        }
-    </script>
+    fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(payload)
+    })
+    .then(() => {
+        alert("Registration submitted. Payment ID: " + paymentId);
+        closeRegisterModal();
+        document.getElementById('regForm').reset();
+        submitBtn.innerText = "PROCEED TO PAY";
+        submitBtn.disabled = false;
+    })
+    .catch(() => {
+        alert("Payment successful, but registration submission failed. Payment ID: " + paymentId);
+        submitBtn.innerText = "PROCEED TO PAY";
+        submitBtn.disabled = false;
+    });
+}
+</script>
 </body>
 </html>
