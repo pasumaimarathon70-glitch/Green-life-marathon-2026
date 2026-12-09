@@ -322,7 +322,7 @@
     <script>
         // CONFIGURATIONS
         const RAZORPAY_KEY = "rzp_live_Tck0CfQHjRBsYh";
-        const APPS_SCRIPT_URL = "https:// https://script.google.com/macros/s/AKfycbxCfACRm-CiOChTojj23PlUOHRB3u67vRT-bcNgyVNQKLwIoPtROx7cdKoM820gN26j/exec ";
+        const APPS_SCRIPT_URL ="https://script.google.com/macros/s/AKfycbx8AKVto-eOjXtnlT9dsTkddWkcMTKXU_vcCeN3k9iUb-4FajhJfKDDZ3x6fPArq5Y9Kw/exec";
         const GOOGLE_MAP_URL = "https://maps.app.goo.gl/jP6GjWLTr2ku3t8f9?g_st=ac";
 
         // Navigation Functions
@@ -487,17 +487,19 @@
     submitBtn.disabled = true;
 
     const payload = {
-        fullName: document.getElementById('fullName').value,
-        dob: document.getElementById('dob').value,
-        gender: document.getElementById('gender').value,
-        category: document.getElementById('categorySelect').value,
-        tshirtSize: document.getElementById('tshirtSize').value,
-        address: document.getElementById('address').value,
-        phone: document.getElementById('phone').value,
-        whatsapp: document.getElementById('whatsapp').value,
-        email: document.getElementById('email').value,
-        paymentId: paymentId
-    };
+    name: document.getElementById('fullName').value,
+    fullName: document.getElementById('fullName').value,
+    dob: document.getElementById('dob').value,
+    gender: document.getElementById('gender').value,
+    category: document.getElementById('categorySelect').value,
+    tshirtSize: document.getElementById('tshirtSize').value,
+    address: document.getElementById('address').value,
+    phone: document.getElementById('phone').value,
+    whatsapp: document.getElementById('whatsapp').value,
+    email: document.getElementById('email').value,
+    paymentId: paymentId
+};
+            
 
     fetch(APPS_SCRIPT_URL, {
         method: "POST",
