@@ -213,103 +213,43 @@
     </div>
 
 
-    <!-- MODAL 2: REGISTRATION FORM POPUP -->
-    <div id="registerModal" class="fixed inset-0 modal-bg z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 md:p-8 shadow-2xl relative my-8 max-h-[90vh] overflow-y-auto">
-            <button onclick="closeRegisterModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 text-2xl font-bold">&times;</button>
-            
-            <h3 class="text-2xl font-bold text-green-900 mb-1 border-b pb-3">Participant Registration</h3>
-            
-            <form id="regForm" onsubmit="handleRegistration(event)" class="space-y-4 pt-2">
-                
-                <!-- Full Name -->
-                <div>
-                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Full Name *</label>
-                    <input type="text" id="fullName" required class="w-full border border-gray-300 rounded-lg p-3 text-sm focus:ring-2 focus:ring-green-500 outline-none" placeholder="Enter full name">
-                </div>
+    <!-- MODAL 2: REGISTRATION CLOSED MODAL -->
+<div id="registrationClosedModal"
+     class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4"
+     style="background:rgba(0,0,0,0.75);">
 
-                <!-- Gender & Date of Birth Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Gender *</label>
-                        <select id="gender" required onchange="calculateCategory()" class="w-full border border-gray-300 rounded-lg p-3 text-sm focus:ring-2 focus:ring-green-500 outline-none">
-                            <option value="">Select Gender</option>
-                            <option value="Male">Male</option>
-                            <option value="Female">Female</option>
-                        </select>
-                    </div>
+  <div class="bg-white rounded-2xl p-8 max-w-md w-full text-center shadow-2xl">
 
-                    <div>
-                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Date of Birth *</label>
-                        <input type="date" id="dob" required max="2026-11-15" onchange="calculateCategory()" class="w-full border border-gray-300 rounded-lg p-3 text-sm focus:ring-2 focus:ring-green-500 outline-none">
-                    </div>
-                </div>
+    <div class="text-5xl mb-4">🔒</div>
 
-                <!-- Calculated Category Display -->
-                <div>
-                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Eligible Category *</label>
-                    <select id="categorySelect" required class="w-full border border-gray-300 rounded-lg p-3 text-sm bg-green-50 font-semibold text-green-900 border-green-300 focus:ring-2 focus:ring-green-500 outline-none">
-                        <option value="">Select Gender & DOB First</option>
-                    </select>
-                </div>
+    <h2 class="text-2xl font-black text-red-700 mb-3">
+      Registration Closed!
+    </h2>
 
-                <!-- T-Shirt Size -->
-                <div>
-                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">T-Shirt Size *</label>
-                    <select id="tshirtSize" required class="w-full border border-gray-300 rounded-lg p-3 text-sm focus:ring-2 focus:ring-green-500 outline-none">
-                        <option value="">Select T-Shirt Size</option>
-                        <option value="24">24</option>
-                        <option value="26">26</option>
-                        <option value="28">28</option>
-                        <option value="30">30</option>
-                        <option value="32">32</option>
-                        <option value="34">34</option>
-                        <option value="S">S</option>
-                        <option value="M">M</option>
-                        <option value="L">L</option>
-                        <option value="XL">XL</option>
-                        <option value="XXL">XXL</option>
-                        <option value="XXXL">XXXL</option>
-                    </select>
-                </div>
+    <p class="text-gray-700 text-base leading-relaxed mb-4">
+      Online registration for Green Life Marathon 2026 is now closed.
+    </p>
 
-                <!-- Address -->
-                <div>
-                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Full Address *</label>
-                    <textarea id="address" required rows="2" class="w-full border border-gray-300 rounded-lg p-3 text-sm focus:ring-2 focus:ring-green-500 outline-none" placeholder="Enter complete residential address"></textarea>
-                </div>
-
-                <!-- Phone Numbers & Email Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Phone Number *</label>
-                        <input type="tel" id="phone" required pattern="[0-9]{10}" class="w-full border border-gray-300 rounded-lg p-3 text-sm focus:ring-2 focus:ring-green-500 outline-none" placeholder="10 digit mobile">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">WhatsApp Number *</label>
-                        <input type="tel" id="whatsapp" required pattern="[0-9]{10}" class="w-full border border-gray-300 rounded-lg p-3 text-sm focus:ring-2 focus:ring-green-500 outline-none" placeholder="10 digit WhatsApp">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Email Address *</label>
-                        <input type="email" id="email" required class="w-full border border-gray-300 rounded-lg p-3 text-sm focus:ring-2 focus:ring-green-500 outline-none" placeholder="name@example.com">
-                    </div>
-                </div>
-
-                <!-- Registration Fee Display -->
-                <div class="bg-gray-100 p-4 rounded-xl flex items-center justify-between mt-4">
-                    <span class="text-sm font-bold text-gray-700">Total Registration Fee:</span>
-                    <span id="feeDisplay" class="text-2xl font-black text-green-800">₹0</span>
-                </div>
-
-                <!-- Submit Button -->
-                <button type="submit" id="submitBtn" class="w-full bg-green-700 hover:bg-green-800 text-white font-extrabold py-4 rounded-xl text-lg shadow-lg transition duration-200">
-                    PROCEED TO PAY
-                </button>
-            </form>
-        </div>
+    <div class="bg-green-50 border border-green-200 rounded-xl p-4 mb-5">
+      <p class="font-bold text-green-900 text-lg">
+        Spot Registration Available
+      </p>
+      <p class="text-gray-700 mt-2">
+        Participants can register at the event venue tomorrow morning.
+      </p>
+      <p class="text-2xl font-black text-green-800 mt-3">
+        5:00 AM – 5:30 AM
+      </p>
     </div>
+
+    <button onclick="closeRegistrationNotice()"
+      class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-3 rounded-xl">
+      OK, GOT IT
+    </button>
+
+  </div>
+</div>
+
 
 
     <!-- JAVASCRIPT LOGIC -->
