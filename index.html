@@ -96,13 +96,7 @@
                     <i class="fa-solid fa-location-dot text-red-600 text-xl"></i>
                     <span class="text-left text-xs md:text-sm">SUGAN SUGA Medical Center, Thirumurugan Poondi</span>
                 </div>
-                <div class="info-pill p-3 flex items-center justify-center space-x-2 text-red-600 font-bold">
-                    <i class="fa-regular fa-clock text-xl"></i>
-                    <span>Reg Closes: 11 dec 2026</span>
-                </div>
-            </div>
-
-            <!-- Registration & Action Buttons -->
+                <!-- Registration & Action Buttons -->
             <div class="pt-4 flex flex-col items-center justify-center space-y-4">
                 
                 <!-- Main BIG Register Button -->
@@ -126,7 +120,7 @@
 
                 <!-- Countdown Timer -->
                 <div id="countdown" class="bg-black/60 text-white px-6 py-2 rounded-full text-xs md:text-sm font-mono tracking-wider border border-green-400/30 mt-2">
-                    Registration Deadline Countdown: <span id="timer" class="text-yellow-300 font-bold">--d --h --m --s</span>
+                    EVENT DATE DEADLINE: <span id="timer" class="text-yellow-300 font-bold">--d --h --m --s</span>
                 </div>
 
             </div>
@@ -347,7 +341,7 @@
         }
 
         // Countdown Timer Logic
-        const eventDate = new Date('2026-12-11T23:59:59').getTime();
+        const eventDate = new Date('2026-12-13T06:00:00').getTime();
         setInterval(function() {
             const now = new Date().getTime();
             const distance = eventDate - now;
